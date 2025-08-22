@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Science of First Impressions - B2 Reading</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 20px 15px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: "📚";
+            margin-right: 8px;
+        }
+
+        .pre-reading .section-title::before { content: "🚀"; }
+        .article .section-title::before { content: "📖"; }
+        .comprehension .section-title::before { content: "🎯"; }
+        .vocabulary .section-title::before { content: "📝"; }
+        .discussion .section-title::before { content: "💬"; }
+
+        .activity {
+            background: #f8f9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 3px solid #667eea;
+        }
+
+        .activity-title {
+            font-weight: bold;
+            color: #5a6acf;
+            margin-bottom: 10px;
+        }
+
+        .question-list {
+            list-style: none;
+            margin: 10px 0;
+        }
+
+        .question-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question-list li:last-child {
+            border-bottom: none;
+        }
+
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .vocab-table th,
+        .vocab-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .vocab-table th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        .vocab-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .article-text {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            line-height: 1.8;
+            font-size: 1rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        .article-text h3 {
+            color: #667eea;
+            margin: 20px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .article-text p {
+            margin-bottom: 15px;
+        }
+
+        /* Highlighted vocabulary in text */
+        .vocab-highlight {
+            background: linear-gradient(120deg, #ffeef8 0%, #f0f8ff 100%);
+            padding: 2px 4px;
+            border-radius: 3px;
+            border-bottom: 2px solid #ff6b9d;
+            font-weight: 500;
+        }
+
+        .phrase-highlight {
+            background: linear-gradient(120deg, #e8f5e8 0%, #f0fff0 100%);
+            padding: 2px 4px;
+            border-radius: 3px;
+            border-bottom: 2px solid #4CAF50;
+            font-weight: 500;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffeef8 0%, #f0f8ff 100%);
+            border-left: 4px solid #ff6b9d;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .tips-list {
+            background: #e8f5e8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .tips-list ol {
+            margin-left: 20px;
+        }
+
+        .tips-list li {
+            margin-bottom: 8px;
+        }
+
+        .checkbox-activity {
+            margin: 15px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .radio-activity {
+            margin: 15px 0;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .radio-item input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .text-input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0 10px;
+        }
+
+        .text-input.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .text-input.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .matching-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .matching-select {
+            margin-left: auto;
+            padding: 5px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            min-width: 80px;
+        }
+
+        .matching-select.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .matching-select.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .collapsible {
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1rem;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .collapsible:hover {
+            background: #5a6acf;
+        }
+
+        .collapsible.active {
+            background: #5a6acf;
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #f9f9f9;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .collapsible-content.active {
+            max-height: 2000px;
+            padding: 15px;
+        }
+
+        .support-vocab {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .support-vocab h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .vocab-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .vocab-chip {
+            background: #ffc107;
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .feedback.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .section {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .content {
+                padding: 15px 10px;
+            }
+            
+            .vocab-table {
+                font-size: 0.8rem;
+            }
+            
+            .vocab-table th,
+            .vocab-table td {
+                padding: 6px;
+            }
+
+            .vocab-chips {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>The Science of First Impressions</h1>
+            <div class="subtitle">Upper Intermediate (B2) Reading Lesson</div>
+        </div>
+
+        <div class="content">
+            <!-- Pre-Reading Section -->
+            <div class="section pre-reading">
+                <h2 class="section-title">Pre-Reading Activities</h2>
+                
+                <button class="collapsible">Activity 1: Brainstorming (5 minutes)</button>
+                <div class="collapsible-content">
+                    <div class="activity">
+                        <div class="activity-title">Discussion Questions</div>
+                        <p><strong>Instructions:</strong> Work in pairs and discuss these questions:</p>
+                        
+                        <div class="radio-activity">
+                            <p><strong>1. How long does it take you to form a first impression of someone?</strong></p>
+                            <div class="radio-item">
+                                <input type="radio" name="q1" id="q1a">
+                                <label for="q1a">A few seconds</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="q1" id="q1b">
+                                <label for="q1b">A few minutes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="q1" id="q1c">
+                                <label for="q1c">After talking for 10+ minutes</label>
+                            </div>
+                        </div>
+
+                        <p><strong>2. What influences your first impression of a person? Rank these factors (1-8):</strong></p>
+                        <div class="checkbox-activity">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="factor1">
+                                <label for="factor1">Physical appearance</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="factor2">
+                                <label for="factor2">Voice and accent</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="factor3">
+                                <label for="factor3">Body language</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="factor4">
+                                <label for="factor4">Clothes and style</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="factor5">
+                                <label for="factor5">Facial expressions</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="factor6">
+                                <label for="factor6">What others say about them</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="factor7">
+                                <label for="factor7">Their job or status</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="factor8">
+                                <label for="factor8">How they treat other people</label>
+                            </div>
+                        </div>
+
+                        <p><strong>3. Have you ever completely changed your opinion about someone after getting to know them better?</strong></p>
+                    </div>
+                </div>
+
+                <button class="collapsible">Activity 2: Vocabulary Preview (8 minutes)</button>
+                <div class="collapsible-content">
+                    <div class="activity">
+                        <div class="activity-title">Match words with definitions</div>
+                        <div id="vocabMatching">
+                            <div class="matching-item">
+                                <span>1. impression (n)</span>
+                                <select class="matching-select" data-correct="e">
+                                    <option value="">Choose...</option>
+                                    <option value="a">to judge or evaluate something</option>
+                                    <option value="b">basic and instinctive, from early human development</option>
+                                    <option value="c">something that causes a reaction</option>
+                                    <option value="d">how important or useful something is</option>
+                                    <option value="e">the opinion you form about someone when you first meet them</option>
+                                    <option value="f">relating to feelings and emotions</option>
+                                    <option value="g">showing no particular emotion; neither positive nor negative</option>
+                                    <option value="h">a characteristic or quality of someone's personality</option>
+                                </select>
+                            </div>
+                            <div class="matching-item">
+                                <span>2. assess (v)</span>
+                                <select class="matching-select" data-correct="a">
+                                    <option value="">Choose...</option>
+                                    <option value="a">to judge or evaluate something</option>
+                                    <option value="b">basic and instinctive, from early human development</option>
+                                    <option value="c">something that causes a reaction</option>
+                                    <option value="d">how important or useful something is</option>
+                                    <option value="e">the opinion you form about someone when you first meet them</option>
+                                    <option value="f">relating to feelings and emotions</option>
+                                    <option value="g">showing no particular emotion; neither positive nor negative</option>
+                                    <option value="h">a characteristic or quality of someone's personality</option>
+                                </select>
+                            </div>
+                            <div class="matching-item">
+                                <span>3. neutral (adj)</span>
+                                <select class="matching-select" data-correct="g">
+                                    <option value="">Choose...</option>
+                                    <option value="a">to judge or evaluate something</option>
+                                    <option value="b">basic and instinctive, from early human development</option>
+                                    <option value="c">something that causes a reaction</option>
+                                    <option value="d">how important or useful something is</option>
+                                    <option value="e">the opinion you form about someone when you first meet them</option>
+                                    <option value="f">relating to feelings and emotions</option>
+                                    <option value="g">showing no particular emotion; neither positive nor negative</option>
+                                    <option value="h">a characteristic or quality of someone's personality</option>
+                                </select>
+                            </div>
+                            <div class="matching-item">
+                                <span>4. primitive (adj)</span>
+                                <select class="matching-select" data-correct="b">
+                                    <option value="">Choose...</option>
+                                    <option value="a">to judge or evaluate something</option>
+                                    <option value="b">basic and instinctive, from early human development</option>
+                                    <option value="c">something that causes a reaction</option>
+                                    <option value="d">how important or useful something is</option>
+                                    <option value="e">the opinion you form about someone when you first meet them</option>
+                                    <option value="f">relating to feelings and emotions</option>
+                                    <option value="g">showing no particular emotion; neither positive nor negative</option>
+                                    <option value="h">a characteristic or quality of someone's personality</option>
+                                </select>
+                            </div>
+                            <div class="matching-item">
+                                <span>5. emotional (adj)</span>
+                                <select class="matching-select" data-correct="f">
+                                    <option value="">Choose...</option>
+                                    <option value="a">to judge or evaluate something</option>
+                                    <option value="b">basic and instinctive, from early human development</option>
+                                    <option value="c">something that causes a reaction</option>
+                                    <option value="d">how important or useful something is</option>
+                                    <option value="e">the opinion you form about someone when you first meet them</option>
+                                    <option value="f">relating to feelings and emotions</option>
+                                    <option value="g">showing no particular emotion; neither positive nor negative</option>
+                                    <option value="h">a characteristic or quality of someone's personality</option>
+                                </select>
+                            </div>
+                            <div class="matching-item">
+                                <span>6. stimulus (n)</span>
+                                <select class="matching-select" data-correct="c">
+                                    <option value="">Choose...</option>
+                                    <option value="a">to judge or evaluate something</option>
+                                    <option value="b">basic and instinctive, from early human development</option>
+                                    <option value="c">something that causes a reaction</option>
+                                    <option value="d">how important or useful something is</option>
+                                    <option value="e">the opinion you form about someone when you first meet them</option>
+                                    <option value="f">relating to feelings and emotions</option>
+                                    <option value="g">showing no particular emotion; neither positive nor negative</option>
+                                    <option value="h">a characteristic or quality of someone's personality</option>
+                                </select>
+                            </div>
+                            <div class="matching-item">
+                                <span>7. value (n)</span>
+                                <select class="matching-select" data-correct="d">
+                                    <option value="">Choose...</option>
+                                    <option value="a">to judge or evaluate something</option>
+                                    <option value="b">basic and instinctive, from early human development</option>
+                                    <option value="c">something that causes a reaction</option>
+                                    <option value="d">how important or useful something is</option>
+                                    <option value="e">the opinion you form about someone when you first meet them</option>
+                                    <option value="f">relating to feelings and emotions</option>
+                                    <option value="g">showing no particular emotion; neither positive nor negative</option>
+                                    <option value="h">a characteristic or quality of someone's personality</option>
+                                </select>
+                            </div>
+                            <div class="matching-item">
+                                <span>8. trait (n)</span>
+                                <select class="matching-select" data-correct="h">
+                                    <option value="">Choose...</option>
+                                    <option value="a">to judge or evaluate something</option>
+                                    <option value="b">basic and instinctive, from early human development</option>
+                                    <option value="c">something that causes a reaction</option>
+                                    <option value="d">how important or useful something is</option>
+                                    <option value="e">the opinion you form about someone when you first meet them</option>
+                                    <option value="f">relating to feelings and emotions</option>
+                                    <option value="g">showing no particular emotion; neither positive nor negative</option>
+                                    <option value="h">a characteristic or quality of someone's personality</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn check-btn" onclick="checkVocabMatching()">Check Answers</button>
+                        <div id="vocabFeedback" class="feedback" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Activity 3: Prediction (3 minutes)</button>
+                <div class="collapsible-content">
+                    <div class="activity">
+                        <div class="activity-title">What will the article discuss?</div>
+                        <p><strong>Instructions:</strong> Look at the title "The Science of First Impressions." Check (✓) your predictions:</p>
+                        <div class="checkbox-activity">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="pred1">
+                                <label for="pred1">How quickly we judge people</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="pred2">
+                                <label for="pred2">Which part of the brain is responsible for first impressions</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="pred3">
+                                <label for="pred3">Why first impressions are always wrong</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="pred4">
+                                <label for="pred4">How to make a better first impression</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="pred5">
+                                <label for="pred5">The role of fear in meeting new people</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="pred6">
+                                <label for="pred6">Scientific experiments about meeting people</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article Section -->
+            <div class="section article">
+                <h2 class="section-title">The Article</h2>
+                <div class="article-text">
+                    <h3>The Science of First Impressions</h3>
+                    <p><strong>What happens in our brain when we meet someone for the first time?</strong></p>
+
+                    <p>A few years ago, <span class="vocab-highlight">researchers</span> at New York University wanted to understand how people <span class="phrase-highlight">form impressions of</span> others. They used special <span class="vocab-highlight">brain-scanning technology</span> called fMRI to see what happens in our brains when we <span class="phrase-highlight">meet someone new</span>.</p>
+
+                    <p>In their <span class="vocab-highlight">experiment</span>, people looked at <span class="vocab-highlight">photographs</span> of faces while their brains were being scanned. <span class="phrase-highlight">At the same time</span>, they heard six sentences about each person in the photo. Three sentences described <span class="vocab-highlight">positive traits</span> (for example: "He helped his roommate by picking up a package") and three described <span class="vocab-highlight">negative traits</span> (for example: "He told another student that he wasn't smart enough"). <span class="phrase-highlight">After hearing all the information</span>, people gave their <span class="vocab-highlight">overall impression</span> of each person.</p>
+
+                    <h3>What the researchers discovered</h3>
+                    <p>The <span class="vocab-highlight">brain scan results</span> showed that <span class="phrase-highlight">two main areas of the brain</span> work together when we <span class="phrase-highlight">form first impressions</span>:</p>
+
+                    <div class="highlight-box">
+                        <p><strong>The <span class="vocab-highlight">amygdala</span></strong> is a small part of the brain that <span class="phrase-highlight">receives information from</span> all our senses. It controls our <span class="vocab-highlight">basic emotions</span> and <span class="vocab-highlight">motivations</span>, helping us <span class="phrase-highlight">navigate our social world</span>. It tells us whether something is <span class="vocab-highlight">dangerous</span> or <span class="vocab-highlight">safe</span>. People with <span class="phrase-highlight">damage to this area</span> cannot feel fear and cannot <span class="phrase-highlight">tell the difference between</span> harmful and harmless situations. They might do <span class="vocab-highlight">inappropriate things</span> like being rude to their boss or drinking something <span class="vocab-highlight">poisonous</span>.</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <p><strong>The <span class="vocab-highlight">posterior cingular cortex (PCC)</span></strong> is responsible for <span class="vocab-highlight">memory</span>, <span class="vocab-highlight">attention</span>, and emotions. It also helps us <span class="phrase-highlight">locate ourselves in space</span> - people with damage to this area <span class="phrase-highlight">get lost easily</span>, even in familiar places. But importantly, the PCC is also active when we <span class="phrase-highlight">decide how valuable something is</span> to us. It helps us <span class="phrase-highlight">make risky decisions</span> and <span class="phrase-highlight">calculate whether something is worth doing</span>.</p>
+                    </div>
+
+                    <p>"<span class="phrase-highlight">These two brain regions work together</span> to <span class="phrase-highlight">sort information based on</span> how important it is to us personally," explains researcher Daniela Schiller. "<span class="phrase-highlight">They create a final score</span> - our first impression."</p>
+
+                    <h3>We judge people like objects</h3>
+                    <p>Here's a <span class="vocab-highlight">surprising finding</span>: when we <span class="phrase-highlight">form first impressions of people</span>, we use <span class="phrase-highlight">the same part of the brain</span> that decides how much we want to pay for something! In other words, our brains automatically <span class="phrase-highlight">assign a "value" to each person</span> we meet, just like we <span class="phrase-highlight">assign prices to objects</span> we want to buy.</p>
+
+                    <p><span class="phrase-highlight">After we've decided someone's "value" to us</span>, we <span class="phrase-highlight">make choices about how to behave</span> toward them. Do we want to <span class="phrase-highlight">get closer to this person</span>? Do we want them to be <span class="phrase-highlight">part of our social network</span>? These <span class="vocab-highlight">split-second reactions</span> help us <span class="phrase-highlight">assess how useful someone might be</span> to our own social world.</p>
+
+                    <h3>The role of fear and value</h3>
+                    <p>When we <span class="phrase-highlight">meet someone new</span>, our brain's <span class="vocab-highlight">primitive fear system</span> <span class="phrase-highlight">activates immediately</span>. This happens so fast that <span class="phrase-highlight">we're not even aware of it</span>. Small things can <span class="phrase-highlight">change how others see us</span>: if you're <span class="phrase-highlight">looking around nervously</span> because you're searching for someone, another person might think you're <span class="phrase-highlight">acting suspiciously</span>. If your face looks serious when you're just thinking, others might <span class="phrase-highlight">interpret this as</span> unfriendly or <span class="vocab-highlight">threatening</span>.</p>
+
+                    <h3>How to make a better first impression</h3>
+                    <p><span class="phrase-highlight">Based on this research</span>, here are some <span class="vocab-highlight">practical tips</span> for <span class="phrase-highlight">making positive first impressions</span>:</p>
+
+                    <div class="tips-list">
+                        <ol>
+                            <li><strong><span class="phrase-highlight">Mention shared connections</span>:</strong> Talk about <span class="vocab-highlight">mutual friends</span>, <span class="vocab-highlight">common experiences</span>, or <span class="vocab-highlight">shared interests</span>. This helps <span class="phrase-highlight">establish trust quickly</span> and gives others the "<span class="phrase-highlight">not dangerous</span>" signal.</li>
+                            <li><strong><span class="phrase-highlight">Smile genuinely</span>:</strong> A real smile (called a <span class="vocab-highlight">Duchenne smile</span>) <span class="phrase-highlight">activates positive emotions</span> in both you and the other person.</li>
+                            <li><strong><span class="phrase-highlight">Be aware of your body language</span>:</strong> Remember that people are <span class="phrase-highlight">unconsciously looking for signs</span> of whether you're <span class="phrase-highlight">safe to approach</span>.</li>
+                        </ol>
+                    </div>
+
+                    <p>The goal is to <span class="phrase-highlight">work with these primitive, fast-acting parts</span> of the brain. You want to <span class="phrase-highlight">give others the impression</span> that not only is it safe to <span class="phrase-highlight">get close to you</span>, but that it would be <span class="phrase-highlight">worth their time</span> to do so.</p>
+
+                    <h3>Conclusion</h3>
+                    <p><span class="phrase-highlight">Understanding the science behind</span> first impressions can help us <span class="phrase-highlight">be more aware of</span> how we present ourselves and how we judge others. While these <span class="vocab-highlight">rapid assessments</span> <span class="phrase-highlight">served an important purpose</span> in human evolution, in our modern world, <span class="phrase-highlight">it's worth remembering</span> that first impressions aren't always accurate - and they can be improved with a little knowledge about how our brains work.</p>
+                </div>
+            </div>
+
+            <!-- Comprehension Section -->
+            <div class="section comprehension">
+                <h2 class="section-title">Reading Comprehension</h2>
+                
+                <button class="collapsible">Task 1: Main Ideas (8 minutes)</button>
+                <div class="collapsible-content">
+                    <div class="activity">
+                        <div class="activity-title">Match paragraphs to main ideas</div>
+                        <p>Match each paragraph to its main idea:</p>
+                        <div class="radio-activity">
+                            <p><strong>Paragraph 2 (In their experiment...):</strong></p>
+                            <div class="radio-item">
+                                <input type="radio" name="main1" id="main1a" value="A">
+                                <label for="main1a">A - Tips for making better first impressions</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="main1" id="main1b" value="B">
+                                <label for="main1b">B - Description of the research experiment</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="main1" id="main1c" value="C">
+                                <label for="main1c">C - How the amygdala works in social situations</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="main1" id="main1d" value="D">
+                                <label for="main1d">D - Our brains treat people like objects we buy</label>
+                            </div>
+                        </div>
+                        <button class="btn check-btn" onclick="checkMainIdeas()">Check Answer</button>
+                        <div id="mainIdeasFeedback" class="feedback" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Task 2: True, False, or Not Given (10 minutes)</button>
+                <div class="collapsible-content">
+                    <div class="activity">
+                        <div class="activity-title">Write T (True), F (False), or NG (Not Given)</div>
+                        <div id="tfngTask">
+                            <div style="display: flex; align-items: center; margin: 8px 0; padding: 8px; background: #f9f9f9; border-radius: 5px;">
+                                <span style="flex: 1;">1. The experiment used 100 people as subjects.</span>
+                                <input type="text" class="text-input" data-correct="NG" maxlength="2" placeholder="T/F/NG">
+                            </div>
+                            <div style="display: flex; align-items: center; margin: 8px 0; padding: 8px; background: #f9f9f9; border-radius: 5px;">
+                                <span style="flex: 1;">2. People heard equal numbers of positive and negative traits about each person.</span>
+                                <input type="text" class="text-input" data-correct="T" maxlength="2" placeholder="T/F/NG">
+                            </div>
+                            <div style="display: flex; align-items: center; margin: 8px 0; padding: 8px; background: #f9f9f9; border-radius: 5px;">
+                                <span style="flex: 1;">3. The amygdala receives information from all five senses.</span>
+                                <input type="text" class="text-input" data-correct="T" maxlength="2" placeholder="T/F/NG">
+                            </div>
+                            <div style="display: flex; align-items: center; margin: 8px 0; padding: 8px; background: #f9f9f9; border-radius: 5px;">
+                                <span style="flex: 1;">4. People with damaged amygdalae are usually rejected by their friends.</span>
+                                <input type="text" class="text-input" data-correct="T" maxlength="2" placeholder="T/F/NG">
+                            </div>
+                            <div style="display: flex; align-items: center; margin: 8px 0; padding: 8px; background: #f9f9f9; border-radius: 5px;">
+                                <span style="flex: 1;">5. The PCC helps people remember where they are.</span>
+                                <input type="text" class="text-input" data-correct="T" maxlength="2" placeholder="T/F/NG">
+                            </div>
+                            <div style="display: flex; align-items: center; margin: 8px 0; padding: 8px; background: #f9f9f9; border-radius: 5px;">
+                                <span style="flex: 1;">6. First impressions take exactly 7 seconds to form.</span>
+                                <input type="text" class="text-input" data-correct="NG" maxlength="2" placeholder="T/F/NG">
+                            </div>
+                            <div style="display: flex; align-items: center; margin: 8px 0; padding: 8px; background: #f9f9f9; border-radius: 5px;">
+                                <span style="flex: 1;">7. Our brains use the same area to judge people and to decide prices.</span>
+                                <input type="text" class="text-input" data-correct="T" maxlength="2" placeholder="T/F/NG">
+                            </div>
+                            <div style="display: flex; align-items: center; margin: 8px 0; padding: 8px; background: #f9f9f9; border-radius: 5px;">
+                                <span style="flex: 1;">8. Shared social connections help people trust you more quickly.</span>
+                                <input type="text" class="text-input" data-correct="T" maxlength="2" placeholder="T/F/NG">
+                            </div>
+                        </div>
+                        <button class="btn check-btn" onclick="checkTFNG()">Check Answers</button>
+                        <div id="tfngFeedback" class="feedback" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vocabulary Section -->
+            <div class="section vocabulary">
+                <h2 class="section-title">Vocabulary Development</h2>
+                
+                <button class="collapsible">Word Families</button>
+                <div class="collapsible-content">
+                    <div class="activity">
+                        <div class="activity-title">Complete the word families</div>
+                        <table class="vocab-table">
+                            <tr>
+                                <th>Noun</th>
+                                <th>Verb</th>
+                                <th>Adjective</th>
+                                <th>Adverb</th>
+                            </tr>
+                            <tr>
+                                <td>impression</td>
+                                <td>impress</td>
+                                <td>impressive</td>
+                                <td>impressively</td>
+                            </tr>
+                            <tr>
+                                <td>assessment</td>
+                                <td>_______</td>
+                                <td>_______</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>_______</td>
+                                <td>react</td>
+                                <td>reactive</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>value</td>
+                                <td>_______</td>
+                                <td>valuable</td>
+                                <td>_______</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <button class="collapsible">Personality Adjectives</button>
+                <div class="collapsible-content">
+                    <div class="activity">
+                        <div class="activity-title">Categorize these adjectives</div>
+                        <p><strong>Instructions:</strong> Put each adjective in the correct category by checking the box.</p>
+                        <p><strong>Words:</strong> suspicious, threatening, friendly, trustworthy, dangerous, approachable, unfriendly, reliable</p>
+                        
+                        <div id="adjectiveCategories" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                            <div>
+                                <h4 style="color: #4CAF50;">✅ Positive Traits</h4>
+                                <div class="checkbox-activity">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="pos_friendly" data-word="friendly" data-correct="positive">
+                                        <label for="pos_friendly">friendly</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="pos_trustworthy" data-word="trustworthy" data-correct="positive">
+                                        <label for="pos_trustworthy">trustworthy</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="pos_approachable" data-word="approachable" data-correct="positive">
+                                        <label for="pos_approachable">approachable</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="pos_reliable" data-word="reliable" data-correct="positive">
+                                        <label for="pos_reliable">reliable</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="pos_suspicious" data-word="suspicious" data-correct="negative">
+                                        <label for="pos_suspicious">suspicious</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="pos_threatening" data-word="threatening" data-correct="negative">
+                                        <label for="pos_threatening">threatening</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="pos_dangerous" data-word="dangerous" data-correct="negative">
+                                        <label for="pos_dangerous">dangerous</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="pos_unfriendly" data-word="unfriendly" data-correct="negative">
+                                        <label for="pos_unfriendly">unfriendly</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 style="color: #f44336;">❌ Negative Traits</h4>
+                                <div class="checkbox-activity">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="neg_friendly" data-word="friendly" data-correct="positive">
+                                        <label for="neg_friendly">friendly</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="neg_trustworthy" data-word="trustworthy" data-correct="positive">
+                                        <label for="neg_trustworthy">trustworthy</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="neg_approachable" data-word="approachable" data-correct="positive">
+                                        <label for="neg_approachable">approachable</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="neg_reliable" data-word="reliable" data-correct="positive">
+                                        <label for="neg_reliable">reliable</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="neg_suspicious" data-word="suspicious" data-correct="negative">
+                                        <label for="neg_suspicious">suspicious</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="neg_threatening" data-word="threatening" data-correct="negative">
+                                        <label for="neg_threatening">threatening</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="neg_dangerous" data-word="dangerous" data-correct="negative">
+                                        <label for="neg_dangerous">dangerous</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="neg_unfriendly" data-word="unfriendly" data-correct="negative">
+                                        <label for="neg_unfriendly">unfriendly</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn check-btn" onclick="checkAdjectiveCategories()">Check Answers</button>
+                        <div id="adjectiveFeedback" class="feedback" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discussion Section -->
+            <div class="section discussion">
+                <h2 class="section-title">Discussion Questions</h2>
+                
+                <button class="collapsible">Personal Reflection (10 minutes)</button>
+                <div class="collapsible-content">
+                    <div class="activity">
+                        <div class="activity-title">Discuss in small groups</div>
+                        <ol class="question-list">
+                            <li><strong>Personal Experience:</strong> Think about a time when someone's first impression of you was wrong. What happened?</li>
+                            <li><strong>Cultural Differences:</strong> Do you think first impressions work the same way in all cultures?</li>
+                            <li><strong>Practical Applications:</strong> Which tip from the article do you think is most useful? Why?</li>
+                        </ol>
+                        
+                        <div class="support-vocab">
+                            <h4>💡 Support Vocabulary - Use these expressions:</h4>
+                            <div class="vocab-chips">
+                                <span class="vocab-chip">In my experience...</span>
+                                <span class="vocab-chip">I once had a situation where...</span>
+                                <span class="vocab-chip">Looking back, I think...</span>
+                                <span class="vocab-chip">From my perspective...</span>
+                                <span class="vocab-chip">What struck me was...</span>
+                                <span class="vocab-chip">I've noticed that...</span>
+                                <span class="vocab-chip">It seems to me that...</span>
+                                <span class="vocab-chip">One thing I've learned is...</span>
+                            </div>
+                            <h4>📖 Useful phrases from the text:</h4>
+                            <div class="vocab-chips">
+                                <span class="vocab-chip">form an impression of</span>
+                                <span class="vocab-chip">meet someone new</span>
+                                <span class="vocab-chip">positive/negative traits</span>
+                                <span class="vocab-chip">overall impression</span>
+                                <span class="vocab-chip">navigate our social world</span>
+                                <span class="vocab-chip">tell the difference between</span>
+                                <span class="vocab-chip">split-second reactions</span>
+                                <span class="vocab-chip">assess how useful someone is</span>
+                                <span class="vocab-chip">change how others see us</span>
+                                <span class="vocab-chip">acting suspiciously</span>
+                                <span class="vocab-chip">safe to approach</span>
+                                <span class="vocab-chip">worth their time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Critical Thinking (15 minutes)</button>
+                <div class="collapsible-content">
+                    <div class="activity">
+                        <div class="activity-title">Debate these questions</div>
+                        <ol class="question-list">
+                            <li><strong>Ethics:</strong> Is it fair that we judge people so quickly?</li>
+                            <li><strong>Modern Applications:</strong> How do first impressions work differently online?</li>
+                            <li><strong>Scientific Implications:</strong> Is it a problem that we judge people like objects?</li>
+                        </ol>
+                        
+                        <div class="support-vocab">
+                            <h4>🎯 Support Vocabulary - For debates:</h4>
+                            <div class="vocab-chips">
+                                <span class="vocab-chip">I completely agree that...</span>
+                                <span class="vocab-chip">I'm not sure I agree with...</span>
+                                <span class="vocab-chip">That's a good point, but...</span>
+                                <span class="vocab-chip">On the other hand...</span>
+                                <span class="vocab-chip">From an ethical standpoint...</span>
+                                <span class="vocab-chip">The research suggests that...</span>
+                                <span class="vocab-chip">In today's digital world...</span>
+                                <span class="vocab-chip">We need to consider...</span>
+                            </div>
+                            <h4>📖 Research vocabulary from the text:</h4>
+                            <div class="vocab-chips">
+                                <span class="vocab-chip">brain-scanning technology</span>
+                                <span class="vocab-chip">researchers discovered</span>
+                                <span class="vocab-chip">surprising finding</span>
+                                <span class="vocab-chip">based on this research</span>
+                                <span class="vocab-chip">the same part of the brain</span>
+                                <span class="vocab-chip">assign a value to someone</span>
+                                <span class="vocab-chip">primitive fear system</span>
+                                <span class="vocab-chip">we're not even aware of it</span>
+                                <span class="vocab-chip">rapid assessments</span>
+                                <span class="vocab-chip">served an important purpose</span>
+                                <span class="vocab-chip">it's worth remembering</span>
+                                <span class="vocab-chip">understanding the science behind</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Role Play Scenarios (10 minutes)</button>
+                <div class="collapsible-content">
+                    <div class="activity">
+                        <div class="activity-title">Practice first impressions</div>
+                        <p><strong>Work in pairs and practice these scenarios:</strong></p>
+                        <div class="radio-activity">
+                            <div class="radio-item">
+                                <input type="radio" name="scenario" id="scenario1">
+                                <label for="scenario1"><strong>Scenario A:</strong> You're at a networking event meeting a potential employer</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="scenario" id="scenario2">
+                                <label for="scenario2"><strong>Scenario B:</strong> You're meeting your partner's parents for the first time</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="scenario" id="scenario3">
+                                <label for="scenario3"><strong>Scenario C:</strong> You're the new student in a class and want to make friends</label>
+                            </div>
+                        </div>
+                        
+                        <div class="support-vocab">
+                            <h4>🤝 Support Vocabulary - For introductions:</h4>
+                            <div class="vocab-chips">
+                                <span class="vocab-chip">It's a pleasure to meet you</span>
+                                <span class="vocab-chip">I've heard so much about...</span>
+                                <span class="vocab-chip">We have a mutual friend...</span>
+                                <span class="vocab-chip">I'm really interested in...</span>
+                                <span class="vocab-chip">What brings you here?</span>
+                                <span class="vocab-chip">I love your...</span>
+                                <span class="vocab-chip">Have we met before?</span>
+                                <span class="vocab-chip">Nice to finally meet you!</span>
+                            </div>
+                            <h4>📖 First impression tips from the text:</h4>
+                            <div class="vocab-chips">
+                                <span class="vocab-chip">mention shared connections</span>
+                                <span class="vocab-chip">establish trust quickly</span>
+                                <span class="vocab-chip">smile genuinely</span>
+                                <span class="vocab-chip">be aware of your body language</span>
+                                <span class="vocab-chip">activates positive emotions</span>
+                                <span class="vocab-chip">give others the impression</span>
+                                <span class="vocab-chip">get close to you</span>
+                                <span class="vocab-chip">work with these primitive parts</span>
+                                <span class="vocab-chip">unconsciously looking for signs</span>
+                                <span class="vocab-chip">common experiences</span>
+                                <span class="vocab-chip">shared interests</span>
+                                <span class="vocab-chip">making positive impressions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">✅ Lesson Complete!</h2>
+                <p style="text-align: center; color: #667eea; font-size: 1.1rem;">
+                    Great job! You've completed the reading lesson on "The Science of First Impressions."
+                </p>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                        Back to Top
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Top">
+            ⬆️
+        </button>
+        <button class="nav-btn" onclick="toggleAllSections()" title="Expand/Collapse All" id="toggleBtn">
+            📋
+        </button>
+    </div>
+
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressFill').style.width = scrolled + '%';
+        });
+
+        // Collapsible sections
+        const coll = document.getElementsByClassName('collapsible');
+        let allExpanded = false;
+
+        for (let i = 0; i < coll.length; i++) {
+            coll[i].addEventListener('click', function() {
+                this.classList.toggle('active');
+                const content = this.nextElementSibling;
+                content.classList.toggle('active');
+            });
+        }
+
+        function toggleAllSections() {
+            const toggleBtn = document.getElementById('toggleBtn');
+            
+            for (let i = 0; i < coll.length; i++) {
+                const content = coll[i].nextElementSibling;
+                
+                if (!allExpanded) {
+                    coll[i].classList.add('active');
+                    content.classList.add('active');
+                } else {
+                    coll[i].classList.remove('active');
+                    content.classList.remove('active');
+                }
+            }
+            
+            allExpanded = !allExpanded;
+            toggleBtn.textContent = allExpanded ? '📖' : '📋';
+        }
+
+        // Check vocabulary matching
+        function checkVocabMatching() {
+            const selects = document.querySelectorAll('#vocabMatching .matching-select');
+            let correct = 0;
+            
+            selects.forEach(select => {
+                const correctAnswer = select.dataset.correct;
+                const userAnswer = select.value;
+                
+                if (userAnswer === correctAnswer) {
+                    select.classList.add('correct');
+                    select.classList.remove('incorrect');
+                    correct++;
+                } else {
+                    select.classList.add('incorrect');
+                    select.classList.remove('correct');
+                }
+            });
+            
+            const feedback = document.getElementById('vocabFeedback');
+            feedback.style.display = 'block';
+            
+            if (correct === selects.length) {
+                feedback.className = 'feedback success';
+                feedback.textContent = `Perfect! You got all ${correct} answers correct! 🎉`;
+            } else {
+                feedback.className = 'feedback error';
+                feedback.textContent = `You got ${correct} out of ${selects.length} correct. Try again!`;
+            }
+        }
+
+        // Check main ideas
+        function checkMainIdeas() {
+            const selectedAnswer = document.querySelector('input[name="main1"]:checked');
+            const feedback = document.getElementById('mainIdeasFeedback');
+            feedback.style.display = 'block';
+            
+            if (selectedAnswer && selectedAnswer.value === 'B') {
+                feedback.className = 'feedback success';
+                feedback.textContent = 'Correct! Paragraph 2 describes the research experiment. 🎉';
+            } else {
+                feedback.className = 'feedback error';
+                feedback.textContent = 'Not quite right. Look for the paragraph that talks about the methodology of the study.';
+            }
+        }
+
+        // Check T/F/NG
+        function checkTFNG() {
+            const inputs = document.querySelectorAll('#tfngTask .text-input');
+            let correct = 0;
+            
+            inputs.forEach(input => {
+                const correctAnswer = input.dataset.correct;
+                const userAnswer = input.value.toUpperCase();
+                
+                if (userAnswer === correctAnswer) {
+                    input.classList.add('correct');
+                    input.classList.remove('incorrect');
+                    correct++;
+                } else {
+                    input.classList.add('incorrect');
+                    input.classList.remove('correct');
+                }
+            });
+            
+            const feedback = document.getElementById('tfngFeedback');
+            feedback.style.display = 'block';
+            
+            if (correct === inputs.length) {
+                feedback.className = 'feedback success';
+                feedback.textContent = `Excellent! You got all ${correct} answers correct! 🎉`;
+            } else {
+                feedback.className = 'feedback error';
+                feedback.textContent = `You got ${correct} out of ${inputs.length} correct. Remember: T = True, F = False, NG = Not Given`;
+            }
+        }
+
+        // Check adjective categories
+        function checkAdjectiveCategories() {
+            const checkboxes = document.querySelectorAll('#adjectiveCategories input[type="checkbox"]');
+            let correct = 0;
+            let total = 8; // Total words to categorize
+            
+            // Reset all styling first
+            checkboxes.forEach(checkbox => {
+                checkbox.parentElement.style.backgroundColor = '#f9f9f9';
+                checkbox.parentElement.style.border = '1px solid transparent';
+            });
+            
+            // Define correct answers
+            const correctAnswers = {
+                'friendly': 'positive',
+                'trustworthy': 'positive', 
+                'approachable': 'positive',
+                'reliable': 'positive',
+                'suspicious': 'negative',
+                'threatening': 'negative',
+                'dangerous': 'negative',
+                'unfriendly': 'negative'
+            };
+            
+            // Check each word
+            Object.keys(correctAnswers).forEach(word => {
+                const correctCategory = correctAnswers[word];
+                const positiveCheckbox = document.getElementById(`pos_${word}`);
+                const negativeCheckbox = document.getElementById(`neg_${word}`);
+                
+                const isCorrectlyChecked = 
+                    (correctCategory === 'positive' && positiveCheckbox.checked && !negativeCheckbox.checked) ||
+                    (correctCategory === 'negative' && negativeCheckbox.checked && !positiveCheckbox.checked);
+                
+                if (isCorrectlyChecked) {
+                    correct++;
+                    // Highlight correct answer in green
+                    if (correctCategory === 'positive') {
+                        positiveCheckbox.parentElement.style.backgroundColor = '#d4edda';
+                        positiveCheckbox.parentElement.style.border = '2px solid #28a745';
+                    } else {
+                        negativeCheckbox.parentElement.style.backgroundColor = '#d4edda';
+                        negativeCheckbox.parentElement.style.border = '2px solid #28a745';
+                    }
+                } else {
+                    // Highlight incorrect answers in red
+                    if (positiveCheckbox.checked) {
+                        positiveCheckbox.parentElement.style.backgroundColor = '#f8d7da';
+                        positiveCheckbox.parentElement.style.border = '2px solid #dc3545';
+                    }
+                    if (negativeCheckbox.checked) {
+                        negativeCheckbox.parentElement.style.backgroundColor = '#f8d7da';
+                        negativeCheckbox.parentElement.style.border = '2px solid #dc3545';
+                    }
+                }
+            });
+            
+            const feedback = document.getElementById('adjectiveFeedback');
+            feedback.style.display = 'block';
+            
+            if (correct === total) {
+                feedback.className = 'feedback success';
+                feedback.textContent = `Perfect! You correctly categorized all ${total} personality adjectives! 🎉`;
+            } else {
+                feedback.className = 'feedback error';
+                feedback.textContent = `You got ${correct} out of ${total} correct. Remember: each word should be checked in only ONE column!`;
+            }
+        }
+
+        // Auto-uppercase for T/F/NG inputs
+        document.querySelectorAll('.text-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.value = this.value.toUpperCase();
+            });
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
